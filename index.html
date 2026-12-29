@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F7F4EC">
+  <title>Auto Loan Payment &amp; Trade-In Calculator (Sales Tax + Extra Payments) | DriveLedger</title>
+  <meta name="description" content="Free US auto loan calculator. Enter vehicle price, down payment, trade-in value, amount owed on the trade-in, sales tax rate and trade-in tax credit toggle, doc/title/registration fees, APR and term (36–84 months) plus an extra monthly payment to get your monthly payment (P&amp;I), amount financed, total interest, total cost, interest and months saved, payoff date, year-by-year amortization schedule and CSV export.">
+  <meta name="keywords" content="auto loan calculator, car loan calculator, car payment calculator, auto loan payment, trade-in value calculator, sales tax on car, trade-in tax credit, negative equity car loan, car loan amortization schedule, extra payment car loan, car loan interest calculator, auto loan csv">
+  <meta name="author" content="DriveLedger">
+  <meta name="robots" content="index, follow">
+  <meta name="google-site-verification" content="mgAqCzNkf-Hafx-MFRhesnmiX5JUXHTx2pTtI01GIb0" />
+  <link rel="canonical" href="https://koreansumilim.github.io/auto-loan-calc/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DriveLedger">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Auto Loan Payment &amp; Trade-In Calculator (Sales Tax + Extra Payments) | DriveLedger">
+  <meta property="og:description" content="Model your US auto loan with trade-in value, sales tax credit, fees, APR, 36–84 month terms and extra payments — plus a year-by-year amortization schedule and CSV export.">
+  <meta property="og:url" content="https://koreansumilim.github.io/auto-loan-calc/">
+  <meta property="og:image" content="https://koreansumilim.github.io/auto-loan-calc/previews/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Auto Loan Payment &amp; Trade-In Calculator | DriveLedger">
+  <meta name="twitter:description" content="Monthly payment, trade-in tax credit, negative equity, extra payment savings and a full amortization schedule.">
+  <meta name="twitter:image" content="https://koreansumilim.github.io/auto-loan-calc/previews/og.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "DriveLedger — Auto Loan, Trade-In & Sales Tax Calculator",
+    "url": "https://koreansumilim.github.io/auto-loan-calc/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "US auto loan calculator with vehicle price, down payment, trade-in value, amount owed on the trade-in (negative equity), sales tax rate with trade-in tax credit toggle, doc/title/registration fees, APR, 36–84 month term and extra monthly payment. Outputs monthly payment (P&I), amount financed, total interest, total cost, interest and months saved, payoff date, year-by-year amortization schedule and CSV export.",
+    "featureList": [
+      "Monthly payment (principal + interest) with trade-in and negative equity support",
+      "Sales tax with trade-in tax credit toggle and state difference note",
+      "Extra monthly payment: interest saved, months saved and earlier payoff date",
+      "Year-by-year amortization schedule table",
+      "CSV download (driveledger-auto-loan.csv), summary copy and localStorage autosave"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How is the monthly auto loan payment calculated?",
+        "acceptedAnswer": { "@type": "Answer", "text": "DriveLedger uses the standard amortized loan (principal + interest) formula: M = P × r(1+r)^n ÷ ((1+r)^n − 1), where P is the amount financed, r is the monthly APR (APR ÷ 12 ÷ 100) and n is the term in months. For example, $26,290 financed at 7.25% APR over 60 months gives $523.68 per month before any extra payments." }
+      },
+      {
+        "@type": "Question",
+        "name": "How does the trade-in tax credit work?",
+        "acceptedAnswer": { "@type": "Answer", "text": "In most states sales tax is charged on the vehicle price minus the trade-in value, so the trade-in lowers your tax as well as your balance. A few states (for example California, Hawaii, Kentucky, Maryland, Michigan, Virginia and Washington, D.C.) generally do not allow a trade-in tax credit and tax the full purchase price. Turn the toggle off if your state taxes the full price, and confirm the rule with your state's Department of Revenue or the dealer." }
+      },
+      {
+        "@type": "Question",
+        "name": "What happens if I owe more on my trade-in than it is worth?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Negative equity (the amount owed minus the trade-in value) is rolled into the new loan. Enter the amount owed on the trade-in and DriveLedger adds that difference to the amount financed, which raises your monthly payment and total interest. In the receipt, trade-in equity turns negative." }
+      },
+      {
+        "@type": "Question",
+        "name": "How do extra monthly payments help?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Every extra dollar goes straight to principal, so less interest accrues each month. DriveLedger recalculates the payoff month by month and shows the interest saved and months saved compared with making only the minimum payment. For the default example, an extra $100 per month saves $986.15 in interest and 11 months." }
+      },
+      {
+        "@type": "Question",
+        "name": "What does Total cost include?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Total cost = down payment + amount financed + total interest (with any extra payments). Equivalently: vehicle price + sales tax + fees + negative equity rolled in − trade-in value + total interest. It does not include insurance, fuel, maintenance, registration renewals or dealer add-ons that are not entered in fees." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my data stored or sent anywhere?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Every calculation runs in your browser, and inputs are saved only in this browser's localStorage. Nothing is uploaded and there is no signup." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I export the amortization schedule?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Use the Download CSV button to get a month-by-month schedule (payment, interest, principal, ending balance) as driveledger-auto-loan.csv, and use Copy summary for a short text breakdown you can paste into notes or messages." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is this calculator financial advice?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. It is for planning and estimates only and is not financial advice. Actual terms depend on the lender, your credit, state tax rules and fees; confirm the APR, fees and tax treatment with your lender and state before signing." }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root{
+      --blue:#6c8fb3; --blue-d:#42628a; --blue-s:#e6eef7; --blue-l:#bcd0e6;
+      --sage:#8fb7a6; --sage-d:#4a7a66; --sage-s:#e7f1ec; --sage-l:#bfd9ce;
+      --cream:#fbf8f0; --paper:#fffdf8; --ink:#2e3a48; --ink2:#55677a; --ink3:#7d8d9e;
+      --line:#dbe2e6; --card:#ffffff;
+      --good:#2f7a55; --good-s:#e7f4ec; --warn:#8a6a1e; --warn-s:#fbf1d6; --bad:#b4554c; --bad-s:#fbeceb;
+      --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+    }
+    *{box-sizing:border-box}
+    [hidden]{display:none !important}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);line-height:1.55;-webkit-text-size-adjust:100%;
+      background:
+        radial-gradient(900px 460px at 96% -5%, #e4edf7 0%, rgba(228,237,247,0) 60%),
+        radial-gradient(800px 460px at -5% 8%, #e8f2ec 0%, rgba(232,242,236,0) 60%),
+        #f6f4ed;}
+    .wrap{max-width:1140px;margin:0 auto;padding:0 18px}
+    header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:20px 0 10px}
+    .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+    .mark{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#fff;border:1.5px solid var(--blue-l);color:var(--blue-d);font-weight:900;font-size:16px;letter-spacing:-.04em;box-shadow:0 6px 16px rgba(66,98,138,.14)}
+    .brand b{font-size:19px;letter-spacing:-.02em;display:block;line-height:1.15}
+    .brand small{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);font-weight:800}
+    .top-chip{font-size:12px;font-weight:700;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px}
+    .intro{padding:12px 0 6px;max-width:880px}
+    .intro .eyebrow{font-size:11px;font-weight:900;letter-spacing:.16em;color:var(--blue-d);text-transform:uppercase}
+    .intro h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(28px,4.4vw,42px);line-height:1.14;letter-spacing:-.02em;margin:8px 0 8px;font-weight:700}
+    .intro h1 em{font-style:normal;color:var(--blue-d);background:linear-gradient(transparent 62%, #e6eef7 62%);padding:0 2px}
+    .intro p{margin:0;font-size:14.5px;color:var(--ink2)}
+
+    /* 2-column ledger desk */
+    .desk{display:grid;grid-template-columns:340px minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+    .slip{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 10px 28px rgba(66,98,138,.08);position:sticky;top:12px;min-width:0}
+    .slip h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin:0 0 2px}
+    .slip .sub{font-size:11.5px;color:var(--ink3);margin:0 0 4px}
+    .slip-group{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+    .slip-group h3{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--blue-d);margin:0 0 6px;font-weight:900}
+    .fld{margin-top:9px}
+    .fld label{display:block;font-size:12px;font-weight:800;color:var(--ink2);margin-bottom:4px}
+    .fld .hint{font-size:10.5px;font-weight:500;color:var(--ink3);margin-left:4px}
+    .inp{display:flex;align-items:center;gap:6px}
+    .inp .pre,.inp .post{font-size:12.5px;font-weight:800;color:var(--ink3);flex:0 0 auto}
+    .inp input{width:100%;min-width:0;border:1.5px solid var(--line);border-radius:11px;padding:10px 11px;font:inherit;font-size:15px;font-weight:800;color:var(--ink);background:#fcfdfe;min-height:44px;font-variant-numeric:tabular-nums}
+    .inp input:focus{outline:2px solid var(--blue-l);border-color:var(--blue)}
+    .chk{display:flex;align-items:flex-start;gap:9px;margin-top:9px;font-size:12px;font-weight:700;color:var(--ink2);line-height:1.45;cursor:pointer}
+    .chk input{width:18px;height:18px;margin:1px 0 0;flex:none;accent-color:var(--blue-d)}
+    .chk small{display:block;font-weight:500;color:var(--ink3);font-size:10.5px}
+    .seg{display:flex;gap:5px;background:var(--blue-s);border:1px solid var(--blue-l);border-radius:12px;padding:4px;margin-top:5px}
+    .seg button{flex:1;border:0;background:transparent;font:inherit;font-size:12.5px;font-weight:800;color:var(--ink2);border-radius:9px;padding:8px 4px;cursor:pointer;min-height:38px}
+    .seg button[aria-pressed="true"]{background:#fff;color:var(--blue-d);box-shadow:0 2px 6px rgba(66,98,138,.16)}
+    .slip-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+    .btn{border:0;border-radius:11px;padding:10px 13px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;min-height:44px}
+    .btn.primary{background:var(--blue-d);color:#fff}
+    .btn.ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink2)}
+    .btn.ghost:hover{border-color:var(--blue)}
+    .formula{font-size:11.5px;color:var(--ink3);margin:9px 0 0;line-height:1.55}
+
+    .main{min-width:0;display:flex;flex-direction:column;gap:12px}
+    .receipt{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 10px 28px rgba(66,98,138,.07);min-width:0;
+      background-image:linear-gradient(90deg, transparent 0 0);}
+    .receipt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;border-bottom:2px dashed var(--blue-l);padding-bottom:12px}
+    .r-eyebrow{font-size:10.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--sage-d)}
+    .receipt-head h2{font-family:Georgia,"Times New Roman",serif;font-size:21px;margin:3px 0 0;letter-spacing:-.01em}
+    .r-payoff{text-align:right}
+    .r-payoff span{display:block;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3)}
+    .r-payoff b{font-family:Georgia,serif;font-size:20px;color:var(--blue-d)}
+    .r-payoff small{display:block;font-size:11px;color:var(--ink3);font-weight:700}
+    .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:12px}
+    .kpi{background:#fff;border:1px solid var(--line);border-radius:15px;padding:12px 12px 11px;min-width:0}
+    .kpi .k{font-size:10px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3)}
+    .kpi .v{font-family:Georgia,"Times New Roman",serif;font-size:clamp(20px,2.5vw,27px);font-weight:700;letter-spacing:-.02em;line-height:1.15;margin-top:3px;font-variant-numeric:tabular-nums}
+    .kpi .s{font-size:10.5px;color:var(--ink2);margin-top:3px;line-height:1.4}
+    .kpi.pay{background:linear-gradient(160deg,#eef4fb 0%,#ffffff 72%);border-color:var(--blue-l)}
+    .kpi.pay .v{color:var(--blue-d)}
+    .kpi.int .v{color:var(--ink)}
+    .kpi.tot .v{color:var(--sage-d)}
+    .savings{margin-top:11px;background:var(--sage-s);border:1.5px solid var(--sage-l);border-radius:12px;padding:10px 13px;font-size:12.5px;font-weight:700;color:var(--ink2)}
+    .savings b{color:var(--sage-d);font-variant-numeric:tabular-nums}
+    .savings.is-off{background:#f3f5f6;border-color:var(--line);font-weight:600}
+    .receipt-rows{margin-top:12px}
+    .rrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 2px;border-bottom:1px dotted var(--line);font-size:13px}
+    .rrow .rl{color:var(--ink2);font-weight:600}
+    .rrow .rl small{display:block;font-size:10.5px;color:var(--ink3);font-weight:500}
+    .rrow .rv{font-family:var(--mono);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .rrow.neg .rv{color:var(--sage-d)}
+    .rrow.total{border-bottom:0;border-top:2px solid var(--ink);margin-top:3px;padding-top:9px;font-size:14.5px}
+    .rrow.total .rl{color:var(--ink);font-weight:900}
+    .rrow.total .rv{color:var(--ink);font-weight:800}
+    .rrow.subtotal{border-bottom:1.5px solid var(--blue-l);padding-bottom:9px}
+    .rrow.subtotal .rl,.rrow.subtotal .rv{font-weight:800;color:var(--ink)}
+    .rnote{font-size:11px;color:var(--ink3);margin:10px 0 0;line-height:1.55}
+
+    .card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;min-width:0}
+    .card-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+    .card h2{font-family:Georgia,"Times New Roman",serif;font-size:19px;margin:0;letter-spacing:-.01em}
+    .card-head span{font-size:11.5px;color:var(--ink3);font-weight:600}
+    .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;margin-top:4px}
+    table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:520px}
+    th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--mono)}
+    th:first-child,td:first-child{text-align:left;white-space:normal;font-family:inherit}
+    thead th{background:#f3f7fb;color:var(--ink3);font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;font-weight:900;font-family:inherit}
+    tbody tr:nth-child(even){background:#fbfcfd}
+    tbody tr:last-child td{border-bottom:0}
+    tfoot td{background:#f6faf8;font-weight:800;color:var(--ink);border-top:1.5px solid var(--sage-l);border-bottom:0}
+    tfoot td:first-child{font-family:inherit}
+
+    .promo{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:linear-gradient(135deg,#eef4fb 0%,#e8f2ec 100%);border:1.5px solid var(--blue-l);border-radius:20px;padding:16px 18px}
+    .promo .pbadge{display:inline-block;font-size:10.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-d);background:#fff;border:1px solid var(--blue-l);border-radius:999px;padding:3px 9px}
+    .promo h2{font-family:Georgia,serif;font-size:18px;margin:7px 0 4px;letter-spacing:-.01em}
+    .promo p{font-size:12.5px;color:var(--ink2);margin:0;max-width:620px}
+    .promo a{display:inline-block;text-decoration:none;font-weight:800;font-size:13.5px;background:var(--blue-d);color:#fff;border-radius:12px;padding:11px 16px;white-space:nowrap}
+    .promo .fine{font-size:10.5px;color:var(--ink3);margin-top:6px}
+
+    .section{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:14px}
+    .section h2{font-family:Georgia,serif;font-size:20px;margin:0 0 8px}
+    .faq details{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin-top:8px;background:#fcfdfe}
+    .faq summary{cursor:pointer;padding:11px 0;font-weight:800;font-size:13.5px}
+    .faq details p{margin:0 0 12px;font-size:13px;color:var(--ink2)}
+    .faq details[open]{border-color:var(--blue-l)}
+    .srcs{font-size:12px;color:var(--ink2);line-height:1.75}
+    .srcs strong{color:var(--ink)}
+    footer{margin:22px 0 40px;padding:16px 2px 0;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink3);line-height:1.6}
+    footer p{margin:0 0 5px}
+    .a2hs-slot{margin-top:10px}
+    [data-a2hs]{--a2hs-bg:#FFFFFF;--a2hs-ink:#42628a;--a2hs-line:#dbe2e6;--a2hs-line-strong:#bcd0e6;--a2hs-focus:rgba(108,143,179,.45);--a2hs-sheet-bg:#fffdf8;--a2hs-sheet-ink:#2e3a48}
+    .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:#2e3a48;color:#fff;font-size:13px;font-weight:700;padding:11px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.2s ease;z-index:50;max-width:90vw;text-align:center}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+
+    @media (max-width:960px){
+      .desk{grid-template-columns:1fr}
+      .slip{position:static}
+      .kpis{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width:560px){
+      .wrap{padding:0 14px}
+      .receipt{padding:14px}
+      .kpi .v{font-size:21px}
+      .btn{flex:1 1 auto}
+      .r-payoff{text-align:left}
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./" aria-label="DriveLedger home">
+      <span class="mark" aria-hidden="true">DL</span>
+      <span><b>DriveLedger</b><small>Auto loan · trade-in · sales tax</small></span>
+    </a>
+    <span class="top-chip">Free · No signup · Runs in your browser</span>
+  </header>
+
+  <section class="intro">
+    <div class="eyebrow">Auto loan · Trade-in value · Sales tax</div>
+    <h1>Know your car loan <em>before you sign.</em></h1>
+    <p>Enter the vehicle price, down payment, trade-in (even with negative equity), sales tax and fees, then pick an APR, term and extra monthly payment. DriveLedger prints your monthly payment, total interest, total cost, payoff date, a year-by-year amortization schedule and a CSV export.</p>
+  </section>
+
+  <div class="desk">
+    <!-- LOAN SLIP (inputs) -->
+    <aside class="slip" aria-label="Loan details">
+      <h2>Loan details</h2>
+      <p class="sub">All values are editable. Defaults are a sample US auto loan.</p>
+
+      <div class="slip-group">
+        <h3>Vehicle &amp; trade-in</h3>
+        <div class="fld">
+          <label for="in-price">Vehicle price</label>
+          <div class="inp"><span class="pre">$</span><input id="in-price" type="number" inputmode="decimal" min="0" step="500" value="32000"></div>
+        </div>
+        <div class="fld">
+          <label for="in-down">Down payment</label>
+          <div class="inp"><span class="pre">$</span><input id="in-down" type="number" inputmode="decimal" min="0" step="250" value="4000"></div>
+        </div>
+        <div class="fld">
+          <label for="in-tradein">Trade-in value</label>
+          <div class="inp"><span class="pre">$</span><input id="in-tradein" type="number" inputmode="decimal" min="0" step="250" value="6000"></div>
+        </div>
+        <div class="fld">
+          <label for="in-owed">Amount owed on trade-in <span class="hint">negative equity</span></label>
+          <div class="inp"><span class="pre">$</span><input id="in-owed" type="number" inputmode="decimal" min="0" step="250" value="2000"></div>
+        </div>
+      </div>
+
+      <div class="slip-group">
+        <h3>Taxes &amp; fees</h3>
+        <div class="fld">
+          <label for="in-tax">Sales tax rate</label>
+          <div class="inp"><input id="in-tax" type="number" inputmode="decimal" min="0" max="25" step="0.1" value="6.5"><span class="post">%</span></div>
+        </div>
+        <label class="chk" for="in-taxcredit">
+          <input type="checkbox" id="in-taxcredit" checked>
+          <span>Apply sales-tax credit for trade-in<small>Most states tax price after trade-in. A few (e.g. CA, HI, KY, MD, MI, VA, D.C.) generally tax the full price — turn this off for those states.</small></span>
+        </label>
+        <div class="fld">
+          <label for="in-fees">Doc / title / registration fees</label>
+          <div class="inp"><span class="pre">$</span><input id="in-fees" type="number" inputmode="decimal" min="0" step="50" value="600"></div>
+        </div>
+      </div>
+
+      <div class="slip-group">
+        <h3>Loan terms</h3>
+        <div class="fld">
+          <label for="in-apr">APR</label>
+          <div class="inp"><input id="in-apr" type="number" inputmode="decimal" min="0" max="50" step="0.01" value="7.25"><span class="post">%</span></div>
+        </div>
+        <div class="fld">
+          <label id="term-lbl">Term</label>
+          <div class="seg" id="term-seg" role="group" aria-labelledby="term-lbl">
+            <button type="button" data-months="36" aria-pressed="false">36</button>
+            <button type="button" data-months="48" aria-pressed="false">48</button>
+            <button type="button" data-months="60" aria-pressed="true">60</button>
+            <button type="button" data-months="72" aria-pressed="false">72</button>
+            <button type="button" data-months="84" aria-pressed="false">84</button>
+          </div>
+        </div>
+        <div class="fld">
+          <label for="in-extra">Extra monthly payment <span class="hint">optional</span></label>
+          <div class="inp"><span class="pre">$</span><input id="in-extra" type="number" inputmode="decimal" min="0" step="25" value="100"></div>
+        </div>
+      </div>
+
+      <div class="slip-actions">
+        <button type="button" class="btn primary" id="btn-csv">⬇ Download CSV</button>
+        <button type="button" class="btn ghost" id="btn-copy">Copy summary</button>
+        <button type="button" class="btn ghost" id="btn-reset">Reset</button>
+      </div>
+      <p class="formula">Inputs autosave to this browser's localStorage. Nothing leaves your device.</p>
+    </aside>
+
+    <!-- LEDGER / STATEMENT -->
+    <main class="main" aria-live="polite">
+      <section class="receipt" aria-label="Auto loan statement">
+        <div class="receipt-head">
+          <div>
+            <div class="r-eyebrow">Auto loan statement</div>
+            <h2>DriveLedger estimate</h2>
+          </div>
+          <div class="r-payoff">
+            <span>Estimated payoff</span>
+            <b id="payoff-date">—</b>
+            <small id="payoff-months">—</small>
+          </div>
+        </div>
+
+        <section class="kpis" aria-label="Key loan figures">
+          <div class="kpi pay">
+            <div class="k">Monthly payment</div>
+            <div class="v" id="kpi-monthly">$0</div>
+            <div class="s" id="kpi-monthly-sub">Principal + interest</div>
+          </div>
+          <div class="kpi">
+            <div class="k">Amount financed</div>
+            <div class="v" id="kpi-financed">$0</div>
+            <div class="s" id="kpi-financed-sub">—</div>
+          </div>
+          <div class="kpi int">
+            <div class="k">Total interest</div>
+            <div class="v" id="kpi-interest">$0</div>
+            <div class="s" id="kpi-interest-sub">—</div>
+          </div>
+          <div class="kpi tot">
+            <div class="k">Total cost</div>
+            <div class="v" id="kpi-totalcost">$0</div>
+            <div class="s">down + financed + interest</div>
+          </div>
+        </section>
+
+        <div class="savings" id="savings-banner">—</div>
+
+        <div class="receipt-rows">
+          <div class="rrow"><span class="rl">Vehicle price</span><span class="rv" id="row-price">$0</span></div>
+          <div class="rrow neg"><span class="rl">Down payment</span><span class="rv" id="row-down">$0</span></div>
+          <div class="rrow neg"><span class="rl">Trade-in value</span><span class="rv" id="row-tradein">$0</span></div>
+          <div class="rrow"><span class="rl">Amount owed on trade-in</span><span class="rv" id="row-owed">$0</span></div>
+          <div class="rrow"><span class="rl">Trade-in equity <small id="row-equity-note">—</small></span><span class="rv" id="row-equity">$0</span></div>
+          <div class="rrow"><span class="rl">Taxable price <small id="taxable-note">—</small></span><span class="rv" id="row-taxable">$0</span></div>
+          <div class="rrow"><span class="rl" id="tax-label">Sales tax</span><span class="rv" id="row-tax">$0</span></div>
+          <div class="rrow"><span class="rl">Doc / title / registration fees</span><span class="rv" id="row-fees">$0</span></div>
+          <div class="rrow subtotal"><span class="rl">Amount financed</span><span class="rv" id="row-financed">$0</span></div>
+          <div class="rrow"><span class="rl">Total interest <small id="row-interest-note">—</small></span><span class="rv" id="row-interest">$0</span></div>
+          <div class="rrow"><span class="rl">Total of payments</span><span class="rv" id="row-totalpayments">$0</span></div>
+          <div class="rrow total"><span class="rl">Total cost</span><span class="rv" id="row-totalcost">$0</span></div>
+        </div>
+        <p class="rnote">Monthly payment shown is principal + interest (P&amp;I) for the term you picked; the payoff date and total interest already include any extra monthly payment. Sales tax, fees and state rules vary — this is an estimate, not a lender quote.</p>
+      </section>
+
+      <section class="card" aria-labelledby="amort-title">
+        <div class="card-head">
+          <h2 id="amort-title">Year-by-year amortization</h2>
+          <span id="amort-note">—</span>
+        </div>
+        <div class="table-wrap">
+          <table id="amort-table">
+            <thead>
+              <tr>
+                <th scope="col">Loan year</th>
+                <th scope="col">Payments</th>
+                <th scope="col">Interest</th>
+                <th scope="col">Principal</th>
+                <th scope="col">Ending balance</th>
+              </tr>
+            </thead>
+            <tbody id="amort-body"></tbody>
+            <tfoot id="amort-foot"></tfoot>
+          </table>
+        </div>
+        <p class="formula">Extra payments reduce principal, so less interest accrues each month and the loan ends earlier. The table groups the month-by-month schedule into loan years (months 1–12, 13–24, …); the final year may be partial.</p>
+      </section>
+
+      <!-- Own product card — single, clean placement -->
+      <section class="promo" id="shopwidget-card" aria-label="ShopWidget Pack">
+        <div>
+          <span class="pbadge">Our own product · one-time $12</span>
+          <h2>ShopWidget Pack — 5 ready-made widgets for your shop site</h2>
+          <p>Running a small store next to your car search? Grab our $12 pack of copy-paste shop widgets (countdown, bundle builder, trust badges and more) and drop them into any HTML site — no app, no monthly fee.</p>
+          <div class="fine">Sold by us on Gumroad · single payment · instant download</div>
+        </div>
+        <a id="shopwidget-link" href="https://standby76.gumroad.com/l/shop-widgets-pack" target="_blank" rel="noopener">Get ShopWidget Pack — $12 →</a>
+      </section>
+    </main>
+  </div>
+
+  <section class="section faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Auto loan FAQ</h2>
+    <details open><summary>How is the monthly auto loan payment calculated?</summary><p>DriveLedger uses the standard amortized loan (principal + interest) formula: M = P × r(1+r)^n ÷ ((1+r)^n − 1), where P is the amount financed, r is the monthly APR (APR ÷ 12 ÷ 100) and n is the term in months. For example, $26,290 financed at 7.25% APR over 60 months gives $523.68 per month before any extra payments.</p></details>
+    <details><summary>How does the trade-in tax credit work?</summary><p>In most states sales tax is charged on the vehicle price minus the trade-in value, so the trade-in lowers your tax as well as your balance. A few states (for example California, Hawaii, Kentucky, Maryland, Michigan, Virginia and Washington, D.C.) generally do not allow a trade-in tax credit and tax the full purchase price. Turn the toggle off if your state taxes the full price, and confirm the rule with your state's Department of Revenue or the dealer.</p></details>
+    <details><summary>What happens if I owe more on my trade-in than it is worth?</summary><p>Negative equity (the amount owed minus the trade-in value) is rolled into the new loan. Enter the amount owed on the trade-in and DriveLedger adds that difference to the amount financed, which raises your monthly payment and total interest. In the receipt, trade-in equity turns negative.</p></details>
+    <details><summary>How do extra monthly payments help?</summary><p>Every extra dollar goes straight to principal, so less interest accrues each month. DriveLedger recalculates the payoff month by month and shows the interest saved and months saved compared with making only the minimum payment. For the default example, an extra $100 per month saves $986.15 in interest and 11 months.</p></details>
+    <details><summary>What does Total cost include?</summary><p>Total cost = down payment + amount financed + total interest (with any extra payments). Equivalently: vehicle price + sales tax + fees + negative equity rolled in − trade-in value + total interest. It does not include insurance, fuel, maintenance, registration renewals or dealer add-ons that are not entered in fees.</p></details>
+    <details><summary>Is my data stored or sent anywhere?</summary><p>No. Every calculation runs in your browser, and inputs are saved only in this browser's <code>localStorage</code>. Nothing is uploaded and there is no signup.</p></details>
+    <details><summary>Can I export the amortization schedule?</summary><p>Yes. Use the <strong>Download CSV</strong> button to get a month-by-month schedule (payment, interest, principal, ending balance) as <code>driveledger-auto-loan.csv</code>, and use <strong>Copy summary</strong> for a short text breakdown you can paste into notes or messages.</p></details>
+    <details><summary>Is this calculator financial advice?</summary><p>No. It is for planning and estimates only and is not financial advice. Actual terms depend on the lender, your credit, state tax rules and fees; confirm the APR, fees and tax treatment with your lender and state before signing.</p></details>
+  </section>
+
+  <section class="section" aria-labelledby="notes-title">
+    <h2 id="notes-title">Formulas &amp; assumptions</h2>
+    <p class="srcs">
+      <strong>Monthly payment (P&amp;I)</strong> = P × r(1+r)<sup>n</sup> ÷ ((1+r)<sup>n</sup> − 1), r = APR ÷ 12 ÷ 100, n = term in months<br>
+      <strong>Taxable price</strong> = vehicle price − trade-in value (when trade-in tax credit applies) · otherwise vehicle price<br>
+      <strong>Amount financed</strong> = vehicle price + sales tax + fees − down payment − trade-in value + amount owed on trade-in<br>
+      <strong>Trade-in equity</strong> = trade-in value − amount owed (negative equity is rolled into amount financed)<br>
+      <strong>Total interest</strong> = sum of monthly interest on the amortizing balance with any extra monthly payment applied to principal<br>
+      <strong>Total cost</strong> = down payment + amount financed + total interest<br>
+      <strong>Assumptions</strong>: fixed APR for the whole term, monthly compounding, first payment one month after financing, no prepayment penalty, sales tax and fees financed into the loan. State tax rules, registration, insurance and dealer fees are not included beyond the amounts you enter.
+    </p>
+  </section>
+
+  <footer>
+    <p><b>DriveLedger</b> — US auto loan, trade-in value &amp; sales tax reference calculator.</p>
+    <p>For planning and estimates only. Assumes a fixed APR, monthly compounding and no prepayment penalty; actual lender terms, credit tier, state tax treatment and fees vary. This is not financial advice. Inputs stay in this browser only (localStorage) — nothing is uploaded.</p>
+    <p>Last reviewed 2026-12-30 · No ads · No affiliate links.</p>
+    <div class="a2hs-slot" data-a2hs data-a2hs-lang="en"></div>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+  var KEY = 'driveledger.v1.state';
+
+  window.SITE_CONFIG = {
+    analytics: { goatcounter: { enabled: true, siteCode: 'koreansumilim' } },
+    monetization: {
+      ownProductCard: { enabled: true, url: 'https://standby76.gumroad.com/l/shop-widgets-pack' }
+    }
+  };
+
+  var TERMS = [36, 48, 60, 72, 84];
+  var DEFAULTS = {
+    vehiclePrice: 32000, downPayment: 4000, tradeIn: 6000, tradeInOwed: 2000,
+    salesTaxRate: 6.5, tradeInTaxCredit: true, fees: 600, apr: 7.25, term: 60, extraMonthly: 100
+  };
+  var state = load();
+
+  function $(id){ return document.getElementById(id); }
+  function num(v, d){ var n = parseFloat(v); return isFinite(n) ? n : (d || 0); }
+  function clamp(n, lo, hi){ return Math.max(lo, Math.min(hi, n)); }
+  function r2(n){ return Math.round((n + Number.EPSILON) * 100) / 100; }
+  function usd(n, dec){
+    if(n === null || !isFinite(n)) return '—';
+    var d = dec === undefined ? 0 : dec;
+    var neg = n < 0;
+    var s = Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+    return (neg ? '−$' : '$') + s;
+  }
+  function usd2(n){ return usd(n, 2); }
+  function dash(n){ return (Math.round(n * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+
+  function load(){
+    try {
+      var raw = localStorage.getItem(KEY);
+      if(!raw) return clone(DEFAULTS);
+      var o = JSON.parse(raw) || {};
+      var s = clone(DEFAULTS);
+      ['vehiclePrice', 'downPayment', 'tradeIn', 'tradeInOwed', 'salesTaxRate', 'fees', 'apr', 'extraMonthly'].forEach(function(k){
+        if(Object.prototype.hasOwnProperty.call(o, k) && isFinite(parseFloat(o[k]))) s[k] = parseFloat(o[k]);
+      });
+      s.tradeInTaxCredit = !(o.tradeInTaxCredit === false);
+      var t = parseInt(o.term, 10);
+      s.term = TERMS.indexOf(t) >= 0 ? t : 60;
+      return s;
+    } catch(e){ return clone(DEFAULTS); }
+  }
+  function save(){
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){}
+  }
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
+
+  function pmt(P, apr, n){
+    if(n <= 0) return 0;
+    var r = apr / 100 / 12;
+    if(r === 0) return P / n;
+    var f = Math.pow(1 + r, n);
+    return P * r * f / (f - 1);
+  }
+
+  function amortize(P, apr, n, extra){
+    var r = apr / 100 / 12;
+    var basePmt = pmt(P, apr, n);
+    var out = { basePmt: basePmt, months: 0, totalInterest: 0, rows: [] };
+    if(P <= 0 || n <= 0) return out;
+    var pay = basePmt + extra;
+    var bal = P, months = 0, totalInterest = 0, rows = [];
+    while(bal > 0.005 && months < 1200){
+      months++;
+      var interest = bal * r;
+      var principal = pay - interest;
+      var payment;
+      if(principal >= bal - 1e-7){
+        payment = bal + interest;
+        principal = bal;
+        bal = 0;
+      } else {
+        payment = pay;
+        bal = bal - principal;
+      }
+      totalInterest += interest;
+      rows.push({ month: months, payment: payment, interest: interest, principal: principal, balance: bal });
+    }
+    out.months = months; out.totalInterest = totalInterest; out.rows = rows;
+    return out;
+  }
+
+  function compute(st){
+    st = st || state;
+    var price = Math.max(0, num(st.vehiclePrice, 0));
+    var down = Math.max(0, num(st.downPayment, 0));
+    var tradeIn = Math.max(0, num(st.tradeIn, 0));
+    var owed = Math.max(0, num(st.tradeInOwed, 0));
+    var taxRate = clamp(num(st.salesTaxRate, 0), 0, 25);
+    var fees = Math.max(0, num(st.fees, 0));
+    var apr = clamp(num(st.apr, 0), 0, 50);
+    var term = TERMS.indexOf(Number(st.term)) >= 0 ? Number(st.term) : 60;
+    var extra = Math.max(0, num(st.extraMonthly, 0));
+    var credit = !!st.tradeInTaxCredit;
+
+    var taxablePrice = credit ? Math.max(0, price - tradeIn) : price;
+    var salesTax = taxablePrice * taxRate / 100;
+    var tradeEquity = tradeIn - owed;
+    var amountFinanced = Math.max(0, price + salesTax + fees - down - tradeIn + owed);
+
+    var base = amortize(amountFinanced, apr, term, 0);
+    var withExtra = extra > 0 ? amortize(amountFinanced, apr, term, extra) : base;
+    var totalInterest = withExtra.totalInterest;
+    var baselineInterest = base.totalInterest;
+    var interestSaved = amountFinanced > 0 ? (baselineInterest - totalInterest) : 0;
+    var monthsSaved = amountFinanced > 0 ? (term - withExtra.months) : 0;
+    var totalCost = down + amountFinanced + totalInterest;
+    var totalPayments = amountFinanced + totalInterest;
+
+    return {
+      price: price, down: down, tradeIn: tradeIn, owed: owed, taxRate: taxRate, fees: fees,
+      apr: apr, term: term, extra: extra, credit: credit,
+      taxablePrice: taxablePrice, salesTax: salesTax, tradeEquity: tradeEquity,
+      amountFinanced: amountFinanced, basePmt: base.basePmt,
+      baseMonths: base.months, baselineInterest: baselineInterest,
+      months: withExtra.months, totalInterest: totalInterest, rows: withExtra.rows,
+      interestSaved: interestSaved, monthsSaved: monthsSaved,
+      totalCost: totalCost, totalPayments: totalPayments
+    };
+  }
+
+  function payoffLabel(months){
+    if(months <= 0) return '—';
+    var d = new Date();
+    var x = new Date(d.getFullYear(), d.getMonth() + months, 1);
+    return x.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+  }
+
+  function yearly(rows){
+    var out = [];
+    rows.forEach(function(r){
+      var y = Math.floor((r.month - 1) / 12) + 1;
+      if(!out[y - 1]) out[y - 1] = { year: y, from: r.month, to: r.month, payments: 0, interest: 0, principal: 0, ending: 0 };
+      var g = out[y - 1];
+      g.to = r.month; g.payments += r.payment; g.interest += r.interest; g.principal += r.principal; g.ending = r.balance;
+    });
+    return out;
+  }
+
+  function paint(){
+    var c = compute();
+
+    $('kpi-monthly').textContent = usd2(c.basePmt);
+    $('kpi-monthly-sub').textContent = 'Principal + interest · ' + c.term + ' mo' + (c.extra > 0 && c.amountFinanced > 0 ? ' (you pay ' + usd2(c.basePmt + c.extra) + ' with extra)' : '');
+    $('kpi-financed').textContent = usd(c.amountFinanced);
+    $('kpi-financed-sub').textContent = c.tradeEquity >= 0
+      ? ('after ' + usd(c.down) + ' down & ' + usd(c.tradeEquity) + ' trade equity')
+      : ('after ' + usd(c.down) + ' down & ' + usd(-c.tradeEquity) + ' negative equity');
+    $('kpi-interest').textContent = usd2(c.totalInterest);
+    $('kpi-interest-sub').textContent = c.extra > 0 && c.amountFinanced > 0
+      ? ('with ' + usd(c.extra) + ' extra / mo')
+      : ('over ' + c.months + ' months');
+    $('kpi-totalcost').textContent = usd2(c.totalCost);
+
+    $('payoff-date').textContent = payoffLabel(c.months);
+    $('payoff-months').textContent = c.months > 0 ? (c.months + ' months' + (c.extra > 0 ? ' (was ' + c.term + ')' : '')) : '—';
+
+    var banner = $('savings-banner');
+    if(c.amountFinanced <= 0){
+      banner.className = 'savings is-off';
+      banner.textContent = 'Enter a vehicle price above to model your loan.';
+    } else if(c.extra > 0 && c.monthsSaved > 0){
+      banner.className = 'savings';
+      banner.innerHTML = 'Extra <b>' + usd(c.extra) + '/mo</b> saves <b id="kpi-extra-interest-saved">' + usd2(c.interestSaved) +
+        '</b> in interest and <b id="kpi-extra-months-saved">' + c.monthsSaved + (c.monthsSaved === 1 ? ' month' : ' months') +
+        '</b> — payoff in ' + c.months + ' months instead of ' + c.term + '.';
+    } else if(c.extra > 0){
+      banner.className = 'savings is-off';
+      banner.innerHTML = 'Extra <b>$' + dash(c.extra) + '/mo</b> fits inside the regular payment — add a larger amount to shorten the loan.';
+    } else {
+      banner.className = 'savings is-off';
+      banner.textContent = 'Add an extra monthly payment to see how much interest and time you can save.';
+    }
+
+    $('row-price').textContent = usd(c.price);
+    $('row-down').textContent = '−' + usd(c.down);
+    $('row-tradein').textContent = '−' + usd(c.tradeIn);
+    $('row-owed').textContent = usd(c.owed);
+    $('row-equity').textContent = usd(c.tradeEquity);
+    $('row-equity-note').textContent = 'trade-in ' + usd(c.tradeIn) + ' − owed ' + usd(c.owed);
+    $('row-taxable').textContent = usd(c.taxablePrice);
+    $('taxable-note').textContent = c.credit ? 'price after trade-in tax credit' : 'full price — no trade-in tax credit';
+    $('tax-label').textContent = 'Sales tax (' + (Math.round(c.taxRate * 100) / 100) + '%)';
+    $('row-tax').textContent = usd2(c.salesTax);
+    $('row-fees').textContent = usd(c.fees);
+    $('row-financed').textContent = usd(c.amountFinanced);
+    $('row-interest').textContent = usd2(c.totalInterest);
+    $('row-interest-note').textContent = c.extra > 0 ? ('with ' + usd(c.extra) + '/mo extra · baseline ' + usd2(c.baselineInterest)) : 'no extra payment';
+    $('row-totalpayments').textContent = usd2(c.totalPayments);
+    $('row-totalcost').textContent = usd2(c.totalCost);
+
+    // amortization table
+    var yrs = yearly(c.rows);
+    var body = $('amort-body');
+    body.innerHTML = yrs.map(function(g){
+      return '<tr>' +
+        '<td>Year ' + g.year + ' <small>(mo ' + g.from + '–' + g.to + ')</small></td>' +
+        '<td>' + usd2(g.payments) + '</td>' +
+        '<td>' + usd2(g.interest) + '</td>' +
+        '<td>' + usd2(g.principal) + '</td>' +
+        '<td>' + usd2(g.ending) + '</td>' +
+      '</tr>';
+    }).join('');
+    var foot = $('amort-foot');
+    if(c.rows.length){
+      var tot = yrs.reduce(function(a, g){ a.payments += g.payments; a.interest += g.interest; a.principal += g.principal; return a; }, { payments: 0, interest: 0, principal: 0 });
+      foot.innerHTML = '<tr><td>Total (' + c.months + ' months)</td><td>' + usd2(tot.payments) + '</td><td>' + usd2(tot.interest) + '</td><td>' + usd2(tot.principal) + '</td><td>$0.00</td></tr>';
+    } else {
+      foot.innerHTML = '';
+    }
+    var tn = $('amort-note');
+    if(c.months > 0){
+      tn.textContent = yrs.length + (yrs.length === 1 ? ' loan year' : ' loan years') + ' · ' + c.months + ' months' + (c.extra > 0 ? ' with ' + usd(c.extra) + '/mo extra' : '');
+    } else {
+      tn.textContent = 'No loan to amortize';
+    }
+
+    syncInputsPressed();
+    save();
+  }
+
+  function syncInputsPressed(){
+    document.querySelectorAll('#term-seg button').forEach(function(b){
+      b.setAttribute('aria-pressed', Number(b.getAttribute('data-months')) === state.term ? 'true' : 'false');
+    });
+  }
+
+  function syncInputs(){
+    $('in-price').value = state.vehiclePrice;
+    $('in-down').value = state.downPayment;
+    $('in-tradein').value = state.tradeIn;
+    $('in-owed').value = state.tradeInOwed;
+    $('in-tax').value = state.salesTaxRate;
+    $('in-taxcredit').checked = !!state.tradeInTaxCredit;
+    $('in-fees').value = state.fees;
+    $('in-apr').value = state.apr;
+    $('in-extra').value = state.extraMonthly;
+  }
+
+  function summaryText(){
+    var c = compute();
+    var lines = [];
+    lines.push('📒 DriveLedger — Auto Loan Summary');
+    lines.push('Vehicle ' + usd(c.price) + ' · Down ' + usd(c.down) + ' · Trade-in ' + usd(c.tradeIn) + ' · Owed ' + usd(c.owed) + ' · Tax ' + c.taxRate + '% (' + (c.credit ? 'trade-in tax credit: yes' : 'no trade-in tax credit') + ') · Fees ' + usd(c.fees));
+    lines.push('Financed ' + usd(c.amountFinanced) + ' · APR ' + c.apr + '% · ' + c.term + ' months · Monthly P&I ' + usd2(c.basePmt));
+    lines.push('Total interest ' + usd2(c.totalInterest) + ' · Total cost ' + usd2(c.totalCost) + ' · Payoff ' + payoffLabel(c.months) + ' (' + c.months + ' months)');
+    if(c.extra > 0 && c.amountFinanced > 0){
+      lines.push('Extra ' + usd(c.extra) + '/mo saves ' + usd2(c.interestSaved) + ' in interest and ' + c.monthsSaved + ' months (baseline interest ' + usd2(c.baselineInterest) + ')');
+    } else {
+      lines.push('No extra monthly payment applied');
+    }
+    lines.push('#DriveLedger #AutoLoan #CarFinance');
+    return lines.join('\n');
+  }
+
+  function copySummary(){
+    var text = summaryText();
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast('Summary copied'); }, function(){ fallbackCopy(text); });
+    } else fallbackCopy(text);
+  }
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast('Summary copied'); } catch(e){ toast('Copy failed'); }
+    document.body.removeChild(ta);
+  }
+
+  function csvEscape(s){ return '"' + String(s).replace(/"/g, '""') + '"'; }
+  function buildCsv(){
+    var c = compute();
+    var rows = [['Month', 'Payment', 'Interest', 'Principal', 'Balance']];
+    c.rows.forEach(function(r){
+      rows.push([r.month, r2(r.payment), r2(r.interest), r2(r.principal), r2(r.balance)]);
+    });
+    return rows.map(function(r){ return r.map(csvEscape).join(','); }).join('\r\n') + '\r\n';
+  }
+  function downloadCsv(){
+    var csv = buildCsv();
+    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = 'driveledger-auto-loan.csv';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 500);
+    toast('CSV downloaded');
+  }
+
+  function bind(){
+    var ids = {
+      'in-price': 'vehiclePrice', 'in-down': 'downPayment', 'in-tradein': 'tradeIn', 'in-owed': 'tradeInOwed',
+      'in-tax': 'salesTaxRate', 'in-fees': 'fees', 'in-apr': 'apr', 'in-extra': 'extraMonthly'
+    };
+    Object.keys(ids).forEach(function(id){
+      $(id).addEventListener('input', function(){
+        state[ids[id]] = num(this.value, 0);
+        paint();
+      });
+    });
+    $('in-taxcredit').addEventListener('change', function(){
+      state.tradeInTaxCredit = !!this.checked;
+      paint();
+    });
+    document.querySelectorAll('#term-seg button').forEach(function(b){
+      b.addEventListener('click', function(){
+        state.term = Number(this.getAttribute('data-months')) || 60;
+        paint();
+      });
+    });
+    $('btn-copy').addEventListener('click', copySummary);
+    $('btn-csv').addEventListener('click', downloadCsv);
+    $('btn-reset').addEventListener('click', function(){
+      try { localStorage.removeItem(KEY); } catch(e){}
+      state = clone(DEFAULTS);
+      syncInputs(); paint(); toast('Inputs reset to defaults');
+    });
+  }
+
+  var toastTimer = null;
+  function toast(msg){
+    var t = $('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 1800);
+  }
+
+  syncInputs();
+  paint();
+  bind();
+  window.__driveledger = { compute: compute, buildCsv: buildCsv, amortize: amortize, pmt: pmt, payoffLabel: payoffLabel };
+})();
+</script>
+<script src="a2hs.js"></script>
+<script data-goatcounter="https://koreansumilim.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
